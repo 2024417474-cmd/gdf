@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PIXEL QUEST</title><link rel="stylesheet" href="style.css"></head><body>
+<audio id="gameMusic" src="Music(1)1.mpeg" loop preload="auto"></audio><audio id="winMusic" src="Music(1)2.mpeg" preload="auto"></audio>
+<main class="app" id="appShell">
+<header><div class="logo">PQ</div><div><b>PIXEL QUEST</b><small>MEDIA & INFORMATION LITERACY</small></div><span class="live">● ADVENTURE MODE</span></header>
+<section id="setup" class="screen setup">
+<div class="hero"><small> A TWO-WORLD PIXEL ADVENTURE</small><h1>THE LOST<br><em>KNOWLEDGE MAZE</em></h1><p>Terokai dua maze, jawab lima soalan dan kumpulkan lima kunci untuk membuka pintu keluar.</p><div class="tags">01 EXPLORE　 ✦　02 THINK　 ✦　03 ESCAPE</div></div>
+<form id="setupForm" class="panel setup-card"><h3>PLAYER REGISTRATION</h3><label for="playerName">NAMA PEMAIN</label><input id="playerName" maxlength="36" placeholder="Masukkan nama penuh" required><label>PILIH KARAKTER</label><div class="choices"><button type="button" class="choice active" data-char="boy"><span class="sprite boy"></span> LELAKI</button><button type="button" class="choice" data-char="girl"><span class="sprite girl"></span> PEREMPUAN</button></div><button class="primary full">MULA PENGEMBARAAN ▶</button><p class="note">Gunakan butang arah pada skrin. Kekunci anak panah juga boleh digunakan pada komputer.</p></form></section>
+<section id="game" class="screen hidden"><div class="game-head"><div><small>MISSION IN PROGRESS</small><h2 id="worldTitle">WORLD 1 — THE DATA FOREST</h2></div><b id="playerTag">PLAYER</b></div>
+<div class="handheld-shell">
+<div class="handheld-left">
+  <button class="shoulder-button" type="button" data-console="L" aria-label="Butang L">L</button>
+  <div class="console-dpad" aria-label="Kawalan arah">
+    <button data-dir="up" class="pad-up" aria-label="Atas">▲</button>
+    <button data-dir="left" class="pad-left" aria-label="Kiri">◀</button>
+    <button data-dir="down" class="pad-down" aria-label="Bawah">▼</button>
+    <button data-dir="right" class="pad-right" aria-label="Kanan">▶</button>
+  </div>
+</div>
+<div class="handheld-center">
+  <button class="menu-button" type="button" data-console="MENU">MENU</button>
+  <div class="screen-bezel">
+<div class="layout"><div class="play"><div class="canvas-wrap"><canvas id="maze" width="840" height="600"></canvas><div class="canvas-foot"><span id="worldCaption">WORLD 1 OF 2</span><span>PIXEL QUEST</span></div></div></div>
+<aside><div class="panel"><h3>PROGRESS TRACKER</h3><div class="line"><span id="worldProgress">MAZE 1 / 2</span><b id="progressCount">0 / 3</b></div><div class="bar"><i id="progress"></i></div><h4>OBJEKTIF PERMAINAN</h4><ul><li id="o1">Selesaikan 3 checkpoint di Maze 1</li><li id="o2">Buka portal ke Maze 2</li><li id="o3">Selesaikan checkpoint 4 dan 5</li><li id="o4">Buka pintu keluar</li></ul><div class="line"><h4>KUNCI DIKUMPULKAN</h4><b id="keyCount">0 / 5</b></div><div id="keys" class="keys"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div></div>
+<div class="panel status"><h3>CHECKPOINT STATUS</h3><div id="status"></div><button id="exitButton" class="exit" disabled>🔒 PINTU KELUAR DIKUNCI</button></div><div class="controls"><div><b>MOVE CHARACTER</b><small>Sentuh butang arah untuk bergerak</small><small>Komputer: ↑ ↓ ← →</small></div><div class="dpad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div></aside></div>
+  </div>
+  <div class="console-bottom">
+    <button type="button" data-console="SELECT">SELECT</button>
+    <button type="button" data-console="START">START</button>
+  </div>
+</div>
+<div class="handheld-right">
+  <button class="shoulder-button" type="button" data-console="R" aria-label="Butang R">R</button>
+  <div class="ab-cluster">
+    <button class="action-b" type="button" data-console="B" aria-label="Butang B">B</button>
+    <button class="action-a" type="button" data-console="A" aria-label="Butang A">A</button>
+  </div>
+</div>
+</div>
+<div class="rotate-notice"><div class="rotate-icon">↻</div><b>SILA PUTAR TELEFON</b><span>PIXEL QUEST direka untuk dimainkan dalam mod landscape.</span></div>
+<div class="game-tools"><button id="fullscreenButton" class="fullscreen-btn" type="button" aria-label="Fullscreen"><span>⛶</span> FULLSCREEN</button></div><p class="mobile-note">Telefon: gunakan butang arah. Paparan menyesuaikan saiz skrin.</p></section>
+<section id="portal" class="screen hidden result"><div class="panel result-card"><div class="medal">✦</div><small>WORLD 1 COMPLETED</small><h2>PORTAL <em>DIBUKA!</em></h2><p>Tiga kunci pertama telah dikumpulkan. Maze terakhir mempunyai dua checkpoint dengan soalan lebih mencabar.</p><button id="enterFinal" class="primary full">MASUK MAZE TERAKHIR ▶</button></div></section>
+<section id="win" class="screen hidden result"><div class="panel result-card"><div class="medal">★</div><small>ALL MISSIONS COMPLETED</small><h2>YOU ESCAPED<br><em>THE MAZE!</em></h2><p>Tahniah, <b id="winner"></b>! Anda berjaya menyelesaikan kelima-lima checkpoint.</p><div class="prize"><span>🎁</span><div><small>HADIAH YANG DIMENANGI</small><b id="prizeName">HADIAH FIZIKAL PEMENANG</b><p>Hamper / merchandise daripada pihak penganjur</p></div></div><div class="claim"><small>KOD TUNTUTAN HADIAH</small><strong id="claimCode"></strong><p>Tunjukkan kod dan nama pemain kepada urus setia untuk pengesahan tuntutan.</p><button id="copyCode" class="outline">SALIN KOD</button></div><div class="actions"><button id="certificate" class="primary">MUAT TURUN E-CERTIFICATE</button><button id="newPlayer" class="secondary">PEMAIN BAHARU</button></div><p class="fine">Kod dijana pada peranti. Penganjur perlu merekod dan mengesahkan tuntutan; versi ini belum mempunyai pangkalan data berpusat.</p></div></section><footer>PIXEL QUEST　◆　LEARN • EXPLORE • VERIFY</footer></main>
+<div id="questionModal" class="modal hidden"><div class="panel question"><div class="line"><small>KNOWLEDGE CHECKPOINT</small><b id="level"></b></div><small id="category" class="category"></small><h2 id="qTitle"></h2><p id="prompt"></p><div id="answers"></div><p id="feedback"></p><button id="retry" class="outline hidden">CUBA LAGI</button><button id="continue" class="primary full hidden">TERUSKAN ▶</button></div></div><div id="toast" class="toast hidden"></div><script src="script.js"></script></body></html>
